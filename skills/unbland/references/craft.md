@@ -1,11 +1,12 @@
-# Craft: making it beautiful
+# Craft: what replaces the slop
 
-The gates say what to avoid. This file says how to make a screen people want to look at.
-Slop has two faces: the **generated default** (purple gradient, glow, glass, emoji) and the
-**safe beige** that comes from deleting every default and adding nothing. Both are bland.
-The goal is a screen with a point of view, executed carefully, that still passes the Floor.
+`gates.md` and `tells.md` find AI slop. This file is the other half of every fix: what to
+put in its place. Slop has two faces: the **generated default** (purple gradient, glow,
+glass, emoji) and the **safe beige** that comes from deleting every default and adding
+nothing. Both read as generated. A fix is done when the tell is gone and the screen has a
+point of view of its own, executed carefully, that still passes the Floor.
 
-## Any technique is allowed
+## When a technique is not a tell
 
 Gradients, glass, glow, bold colour, big serif type, illustration, 3D, playful motion,
 dense data, centred heroes, even emoji: none of these is banned above the Floor. A
@@ -25,8 +26,9 @@ waiver, or `allow` in `craft.config.json` plus the contract's "Allowed on purpos
 
 ## Find a direction first
 
-Beautiful apps start from a direction, not from components. In `build`, or whenever the
-user wants a fresh look, settle it before code:
+Beautiful apps start from a direction, not from components; without one, a model falls
+back to generator defaults. In `build`, or whenever the user wants a fresh look, settle
+it before code:
 
 - **Take the user's taste first.** References, apps they like, a mood, a brand. Their
   stated look wins over any default in this skill.

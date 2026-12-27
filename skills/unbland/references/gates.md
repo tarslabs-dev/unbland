@@ -55,7 +55,7 @@ Reflex gates flag a technique that shows up by default, not a technique that is 
 Each one has two ways out: **replace** it with a stronger move, or **earn** it and keep
 it. Earned means chosen for this product, built from tokens and repeated as a system,
 rationed to one job per screen, and passing the Floor
-([`craft.md`](craft.md) § Any technique is allowed). Earned choices get a line waiver or a
+([`craft.md`](craft.md) § When a technique is not a tell). Earned choices get a line waiver or a
 project-wide `allow` entry in `craft.config.json`.
 
 | Gate | Check | The tell | Why it reads as made-by-default | Replace with | Earned when |
@@ -79,7 +79,7 @@ project-wide `allow` entry in `craft.config.json`.
 | R17 | J/S | Untouched Material defaults: default `AlertDialog`, `SnackBar`, progress colour, white spinner on a light button, default `TextField`. | Unthemed components read as unfinished. | Theme them once in the app theme. | Never: always theme them. Stock Material styling chosen on purpose still goes through the theme. |
 | R18 | M | `Colors.white` / `Colors.black` in screens. | Pure white/black is usually off-palette next to tinted surfaces. | Text, on-colour and background tokens; `Colors.transparent` is fine. | A token that happens to be pure white or black, referenced by name. |
 
-**Bland** (J/S, not a gate, reported under Look): a screen with no tells and no point of
+**Bland** (J/S, not a gate, reported under Bland): a screen with no tells and no point of
 view: equal-weight type, grey surfaces, no signature, nothing memorable. Removing defaults
 without replacing them causes it. Suggest the next craft move from [`craft.md`](craft.md).
 
