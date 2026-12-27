@@ -1,21 +1,21 @@
 # Unbland
 
-Design skill for beautiful Flutter™ apps without AI slop. Works with
+Anti-AI-slop design skill for Flutter™ apps. Works with
 [Claude Code](https://docs.claude.com/en/docs/claude-code/skills) and [Kiro](https://kiro.dev).
 
-Unbland helps you find a visual direction rooted in your product and build screens that
-look designed, not generated. It flags the defaults AI generators reach for and the
-accessibility gaps they leave behind, then fixes them inside your app's own design system
-instead of swapping one cliché for another or flattening the screen to grey.
+Unbland audits screens, store screenshots and promo assets for the defaults AI generators
+reach for, and for the accessibility gaps they leave behind. Then it fixes them inside your
+app's own design system instead of swapping one cliché for another or flattening the
+screen to grey.
 
 No style is banned. Gradients, glass, glow, bold colour, big type and playful motion are
 all fine when they're chosen for the product, built from your tokens and accessible. Only
 the accessibility and honesty Floor is non-negotiable.
 
-- **Craft guidance:** direction, type pairing, palette, composition, depth and motion
-  ([`craft.md`](skills/unbland/references/craft.md))
 - **AI design tells:** unchosen gradients, glow, glass, emoji icons, tracked-caps eyebrows,
   card-in-card, template copy, and the bland look left when they're stripped
+- **Craft guidance:** direction, type pairing, palette, composition, depth and motion
+  ([`craft.md`](skills/unbland/references/craft.md))
 - **Mobile UX defects:** contrast, 48dp targets, text scaling, missing loading/empty/error
   states, reduce motion, safe areas
 - **Design-system drift:** raw colours, inline font sizes, off-scale spacing

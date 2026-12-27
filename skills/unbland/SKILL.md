@@ -1,11 +1,10 @@
 ---
 name: unbland
 description: >
-  Design skill for building beautiful, distinctive Flutter mobile apps without AI slop (plus
-  their store screenshots, feature graphics and promo videos). Helps find a visual direction
-  rooted in the product, then makes screens look made, not generated, while holding an
-  accessibility floor. No technique is banned: gradients, glass, glow, bold colour and
-  playful motion are fine when chosen on purpose. Flags unchosen AI defaults (decorative
+  Anti-AI-slop design skill for Flutter mobile apps (plus their store screenshots, feature
+  graphics and promo videos) that makes screens look made, not generated, and holds an
+  accessibility floor. Helps build beautiful, distinctive screens: no technique is banned;
+  gradients, glass, glow, bold colour and playful motion are fine when chosen on purpose. Flags unchosen AI defaults (decorative
   gradients, glow, glass, emoji icons, tracked-caps eyebrows, box-everything cards, template
   copy) and the bland look left when they're stripped, plus mobile UX defects (contrast, 48dp
   targets, text scaling, missing loading/empty/error states, reduce motion) and drift from the
@@ -18,7 +17,7 @@ argument-hint: "audit <path|screen> | fix <path> | build <screen> | promo"
 
 # Unbland
 
-Design skill for beautiful Flutter apps without AI slop.
+Anti-AI-slop design skill for Flutter apps.
 
 Help people make beautiful, distinctive apps: screens that look like one person with
 taste designed them for this product, and that never fail a person using them. Four ideas
