@@ -20,6 +20,7 @@ optional; missing keys use the defaults below. Use `--config <file>` for another
 | `previewPaths` | `[]` | Store-asset sources (screenshots, feature graphic, video) checked for `previewBanned` |
 | `previewBanned` | `\b(free\|best\|#1\|number one)\b` | Regex of words not allowed on store preview assets |
 | `claims` | `[]` | Product-truth checks for F11: `{ "pattern": "tiktok", "flags": "i", "unless": "soon\|not yet", "message": "…" }` |
+| `allow` | `{}` | Reflex gates the project uses on purpose, with the reason: `{ "R1": "…", "R4": "…" }`. Matching findings become `WAIVED`. Floor gates and reasons under 12 characters are ignored. Keep in sync with the contract's "Allowed on purpose" |
 
 ## Example
 
@@ -32,6 +33,7 @@ optional; missing keys use the defaults below. Use `--config <file>` for another
   "lightFills": ["primary", "highlight"],
   "baseColor": "#101114",
   "contrastPairs": [["textPrimary", "background", "text"], ["onPrimary", "primary", "text"]],
-  "claims": [{ "pattern": "\\b(iOS|iPhone)\\b", "message": "app is Android only" }]
+  "claims": [{ "pattern": "\\b(iOS|iPhone)\\b", "message": "app is Android only" }],
+  "allow": { "R1": "sunrise gradient on the today header is the brand" }
 }
 ```

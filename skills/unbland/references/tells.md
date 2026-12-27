@@ -3,6 +3,11 @@
 Patterns that make a mobile UI look generated, how to spot them, and the fix. IDs link to
 `gates.md`. How each is found: ⚙ craftlint, 👁 screenshot, 🧠 judgment.
 
+A tell is a technique that appeared because nobody chose otherwise. The same technique,
+chosen for the product and executed well, is not a tell; see the "Earned when" column in
+`gates.md` and [`craft.md`](craft.md). The fixes below are the usual replacement, not the
+only allowed look.
+
 ## First-order defaults (anyone notices)
 
 | Tell | Found | Spot it | Fix |
@@ -13,6 +18,18 @@ Patterns that make a mobile UI look generated, how to spot them, and the fix. ID
 | Purple / indigo seed, or the untouched Material blue / `deepPurple` | 👁 | `ColorScheme.fromSeed(seedColor: Colors.deepPurple)`, bare `ThemeData()` | A colour chosen for the product |
 | Centred everything (R15) | 👁 | Every screen a centred column | Left-aligned content |
 | "Unlock your potential" copy (R9) | ⚙ | Template words | Say the number and the next step |
+
+## Bland (the over-correction)
+
+What's left when defaults are deleted and nothing replaces them. Just as generic.
+
+| Tell | Found | Spot it | Fix |
+| --- | --- | --- | --- |
+| No signature | 👁 | Squint: nothing stands out | Pick the one number or object and set it big ([`craft.md`](craft.md) § Composition) |
+| Flat type | 👁 | All text within two sizes of each other, one weight | A display face and real size contrast |
+| Grey on grey | 👁 | Untinted neutrals, accent only on buttons | A tinted neutral ramp and colour that means something |
+| Equal everything | 👁 | Same gap, same radius, same weight on every block | Rhythm: vary size and space by importance |
+| Personality removed | 🧠 | Illustration, motion or voice stripped during a "clean up" | Restore it, earned: tokens, one job, Floor-safe |
 
 ## Second-order defaults (designers notice)
 

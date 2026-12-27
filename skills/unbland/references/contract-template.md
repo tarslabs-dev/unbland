@@ -8,10 +8,17 @@ quoting line numbers.
 ## Direction
 
 One or two sentences: what the product is about and what every main screen leads with
-(the signature). Then the fixed facts:
+(the signature). Then the look, in plain words: mood, references (apps, print, places),
+and what it is not. Any style is valid here, from quiet to maximal. Then the fixed facts:
 
 - Modes: light / dark / both. Platforms: Android / iOS / both (Material 3 or Cupertino conventions).
 - Brand assets that are on purpose and must not be "fixed" (logo, mascot, signature colour).
+
+## Signature moves
+
+The two or three things that make this app recognisable, and where they appear. Examples:
+"oversized serif numbers on every summary", "sunrise gradient on the today header only",
+"springy check-off animation on completed tasks".
 
 ## Tokens
 
@@ -56,7 +63,9 @@ Not true: what must never be shown or claimed (unbuilt features, other platforms
 
 ## Allowed on purpose
 
-Choices that look like tells but were made deliberately; use these as waiver reasons.
+Choices that look like tells but were made deliberately (gradients, glass, emoji, caps
+labels, springy motion …), with the gate, the reason and where they're used. Mirror them
+in `craft.config.json` → `allow` so craftlint stops flagging them.
 
 ## Known debt
 

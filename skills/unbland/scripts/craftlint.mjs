@@ -11,12 +11,13 @@
 // Gate ids and tiers match references/gates.md, which wins on any disagreement.
 // Waive a Reflex finding on the same or previous line:  // craft: waive R4 <reason, 12+ chars>
 // Dismiss a WARN (false positive):                      // craft: dismiss F2 <reason, 12+ chars>
+// Allow a Reflex project-wide in craft.config.json:   "allow": { "R1": "<reason, 12+ chars>" }
 // Floor findings (F*) can't be waived; fix them.
 
 import fs from "node:fs";
 import path from "node:path";
 
-const VERSION = "1.1.0";
+const VERSION = "1.2.0";
 const ROOT = process.cwd();
 const argv = process.argv.slice(2);
 
@@ -37,6 +38,7 @@ const DEFAULTS = {
   previewPaths: [],
   previewBanned: "\\b(free|best|#1|number one)\\b",
   claims: [],
+  allow: {},
 };
 function loadConfig() {
   const ci = argv.indexOf("--config");
@@ -51,6 +53,13 @@ function loadConfig() {
   }
 }
 const cfg = loadConfig();
+// "allow": project-wide Reflex choices made on purpose (the contract's "Allowed on purpose").
+// Floor gates and reasons under 12 characters are ignored.
+const ALLOW = Object.fromEntries(
+  Object.entries(cfg.allow && typeof cfg.allow === "object" ? cfg.allow : {})
+    .map(([g, r]) => [g.toUpperCase(), String(r ?? "").trim()])
+    .filter(([g, r]) => /^R\d+$/.test(g) && r.length >= 12),
+);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // ---------------------------------------------------------------- colour math
@@ -322,7 +331,7 @@ for (const file of files) {
         : stringsIn(s);
 
     // ---------- shared string checks
-    if (strs.some((str) => EMOJI.test(str))) add("R4", "REFLEX", file, ln, "emoji in UI text; use an icon, or waive if it is user content");
+    if (strs.some((str) => EMOJI.test(str))) add("R4", "REFLEX", file, ln, "emoji in UI text; use an icon, or waive if it is user content or a deliberate part of the look");
     for (const str of strs) {
       const m = str.match(COPY);
       if (m) {
@@ -446,6 +455,15 @@ for (const file of files) {
     else f.grade = "WAIVED";
     if (f.grade === "WAIVED" || f.grade === "DISMISSED") f.msg += ` · ${w.reason}`;
   }
+
+  // Project-wide choices from craft.config.json "allow": { "R1": "<reason>" }. Reflex only.
+  for (let k = start; k < findings.length; k++) {
+    const f = findings[k];
+    const reason = ALLOW[f.gate];
+    if (f.grade !== "REFLEX" || !reason) continue;
+    f.grade = "WAIVED";
+    f.msg += ` · allowed on purpose: ${reason}`;
+  }
 }
 
 // ---------------------------------------------------------------- report
@@ -478,6 +496,6 @@ if (opts.json) {
     }
   }
   console.log(`\nSummary: ${ORDER.map((g) => `${g} ${count(g)}`).join(" · ")}`);
-  console.log("FAIL = fix before ship · WARN = confirm or dismiss · REFLEX = fix or waive with a reason · judged gates: references/gates.md");
+  console.log("FAIL = fix before ship · WARN = confirm or dismiss · REFLEX = a default: fix it, or keep it on purpose and waive with a reason · judged gates: references/gates.md");
 }
 process.exit(count("FAIL") > 0 ? 1 : 0);

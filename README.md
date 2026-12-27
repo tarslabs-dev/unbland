@@ -1,14 +1,21 @@
 # Unbland
 
-Anti-AI-slop design skill for Flutter™ apps. Works with
+Design skill for beautiful Flutter™ apps without AI slop. Works with
 [Claude Code](https://docs.claude.com/en/docs/claude-code/skills) and [Kiro](https://kiro.dev).
 
-Unbland audits screens, store screenshots and promo assets for the defaults AI generators
-reach for, and for the accessibility gaps they leave behind. Then it fixes them inside your
-app's own design system instead of swapping one cliché for another.
+Unbland helps you find a visual direction rooted in your product and build screens that
+look designed, not generated. It flags the defaults AI generators reach for and the
+accessibility gaps they leave behind, then fixes them inside your app's own design system
+instead of swapping one cliché for another or flattening the screen to grey.
 
-- **AI design tells:** decorative gradients, glow, glass, emoji icons, tracked-caps eyebrows,
-  card-in-card, template copy
+No style is banned. Gradients, glass, glow, bold colour, big type and playful motion are
+all fine when they're chosen for the product, built from your tokens and accessible. Only
+the accessibility and honesty Floor is non-negotiable.
+
+- **Craft guidance:** direction, type pairing, palette, composition, depth and motion
+  ([`craft.md`](skills/unbland/references/craft.md))
+- **AI design tells:** unchosen gradients, glow, glass, emoji icons, tracked-caps eyebrows,
+  card-in-card, template copy, and the bland look left when they're stripped
 - **Mobile UX defects:** contrast, 48dp targets, text scaling, missing loading/empty/error
   states, reduce motion, safe areas
 - **Design-system drift:** raw colours, inline font sizes, off-scale spacing
@@ -21,11 +28,11 @@ app's own design system instead of swapping one cliché for another.
 | --- | --- |
 | `audit <path>` | Report only, edits nothing |
 | `fix <path>` | Smallest edits that clear the findings, inside your existing theme |
-| `build <screen>` | New screen with all states, critiqued before code |
+| `build <screen>` | New screen with a chosen direction and all states, critiqued before code |
 | `promo` | Store screenshots, feature graphic, promo video |
 
-Findings are tiered: **Floor** (F1–F12, never waivable), **Reflex** (R1–R18, fix or waive on
-the record) and **Polish** (P1–P10, advisory). See
+Findings are tiered: **Floor** (F1–F12, never waivable), **Reflex** (R1–R18, replace the
+default or keep it on purpose with a reason) and **Polish** (P1–P10, advisory). See
 [`skills/unbland/references/gates.md`](skills/unbland/references/gates.md).
 
 ## Install
@@ -41,7 +48,7 @@ Copy `skills/unbland` into your project's skills folder:
 macOS / Linux:
 
 ```sh
-git clone https://github.com/yadavpatle/unbland /tmp/unbland
+git clone https://github.com/tarslabs-dev/unbland /tmp/unbland
 mkdir -p .claude/skills            # or .kiro/skills
 cp -r /tmp/unbland/skills/unbland .claude/skills/
 ```
@@ -49,15 +56,15 @@ cp -r /tmp/unbland/skills/unbland .claude/skills/
 Windows (PowerShell):
 
 ```powershell
-git clone https://github.com/yadavpatle/unbland $env:TEMP\unbland
+git clone https://github.com/tarslabs-dev/unbland $env:TEMP\unbland
 New-Item -ItemType Directory -Force .claude\skills | Out-Null   # or .kiro\skills
 Copy-Item -Recurse $env:TEMP\unbland\skills\unbland .claude\skills\
 ```
 
 ## Use
 
-Ask in plain words ("audit the home screen", "does this look AI-generated", "polish
-lib/features/profile") or invoke `/unbland audit lib`.
+Ask in plain words ("audit the home screen", "does this look AI-generated", "make this
+screen beautiful", "give the app a bolder look") or invoke `/unbland audit lib`.
 
 ## craftlint
 

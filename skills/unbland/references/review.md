@@ -52,11 +52,16 @@ contract's Direction.
 > 1. Can you tell in two seconds what this screen is for and what matters most? (squint test)
 > 2. Anything unreadable, too small to tap, clipped at large text, or hidden under the nav?
 > 3. Anything that reads as a default nobody chose: gradient, glow, glass, emoji icon,
->    tracked-caps label, icon-in-tile, box-everything, accent on everything? Name it and where.
+>    tracked-caps label, icon-in-tile, box-everything, accent on everything? Name it and
+>    where. If the same technique looks deliberate and consistent across screens, it's
+>    not a finding.
 > 4. Would any heading or line of copy work unchanged in a competitor's app? Quote it.
 > 5. Does it look like the same product as the other screens (type, spacing, radius, colour)?
+> 6. Is it beautiful? Would you recognise this app from a cropped screenshot, or is it
+>    bland (flat type, grey surfaces, no clear point)? Name the one change that would make
+>    it more memorable.
 >
-> Not findings: a direction you'd have chosen differently; anything the contract sets on
-> purpose.
+> Not findings: a direction you'd have chosen differently; a bold or unusual style that is
+> executed consistently; anything the contract sets on purpose.
 >
 > Close with one line: what is good here and must not be diluted while fixing. Don't fix anything.

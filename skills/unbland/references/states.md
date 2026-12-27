@@ -6,17 +6,18 @@ Answer each in one line, in the plan, before writing code.
 
 1. **User goal:** what does the person come here to do or learn?
 2. **Primary action:** the one thing to tap. Secondaries step back.
-3. **Signature:** the one number or object they remember.
-4. **Thumb zone:** primary action in the lower half, reachable one-handed; destructive actions away from it and confirmed.
-5. **Targets:** ≥ 48dp (Android) / 44pt (iOS), ≥ 8dp apart.
-6. **States:** which of the seven below apply, and what each shows.
-7. **Accessibility:** contrast pairs, labels, focus order, font scale 1.3 and 2.0, no colour-only meaning.
-8. **Motion:** what moves and why; the reduce-motion path.
-9. **Insets:** status bar, nav bar, keyboard, gesture bar.
-10. **Text:** no string concatenation for sentences; room for ~30% longer translations; RTL if supported.
-11. **Widths:** 320, 360, 412dp phones; tablets and foldables get a capped content width or two panes.
-12. **Tokens:** colours, type and radius from the theme; spacing on the scale.
-13. **Reuse:** which existing project widgets carry it.
+3. **Signature:** the one number or object they remember, and the move that makes it memorable (type, colour, image, motion, layout).
+4. **Look:** which direction from the contract (or the one the user picked) this screen expresses, and where it spends its boldness.
+5. **Thumb zone:** primary action in the lower half, reachable one-handed; destructive actions away from it and confirmed.
+6. **Targets:** ≥ 48dp (Android) / 44pt (iOS), ≥ 8dp apart.
+7. **States:** which of the seven below apply, and what each shows.
+8. **Accessibility:** contrast pairs, labels, focus order, font scale 1.3 and 2.0, no colour-only meaning.
+9. **Motion:** what moves and why; the reduce-motion path.
+10. **Insets:** status bar, nav bar, keyboard, gesture bar.
+11. **Text:** no string concatenation for sentences; room for ~30% longer translations; RTL if supported.
+12. **Widths:** 320, 360, 412dp phones; tablets and foldables get a capped content width or two panes.
+13. **Tokens:** colours, type and radius from the theme (add new ones there if the look needs them); spacing on the scale.
+14. **Reuse:** which existing project widgets carry it.
 
 ## The seven states
 
